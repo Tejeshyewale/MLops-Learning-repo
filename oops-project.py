@@ -18,15 +18,36 @@ class chatbook:
                           """)  
 
         if user_input == "1":
-            pass
+            self.sign_up()
         elif user_input == "2":
-            pass       
+            self.log_in()    
         elif user_input == "3": 
             pass    
         elif user_input == "4":
             pass    
         else:
             exit()
+    
+    def sign_up(self):
+        email = input("Enter Your email: ")
+        pwd = input("Enter Your Password: ")
+        self.username = email
+        self.password = pwd
+        print("Sign Up Successful!!")
+        print("\n")
+        self.menu()
 
+
+    def log_in(self):
+        email = input("Enter Your email: ")
+        pwd = input("Enter Your Password: ")
+        if email == self.username and pwd == self.password:
+            self.loggedin = True
+            print("Log In Successful!!")
+            print("\n")
+            self.menu()
+        else:
+            print("Invalid email or password!!")
+            self.menu()
 
 obj = chatbook()  
